@@ -1,0 +1,195 @@
+package com.Tender.controller;
+
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.Tender.dto.TenderRequestDTO;
+import com.Tender.dto.TenderResponseDTO;
+import com.Tender.service.TenderService;
+import com.Tender.status.ApiResponse;
+
+import lombok.RequiredArgsConstructor;
+
+
+
+@RestController
+@RequestMapping("/api/tenders")
+@RequiredArgsConstructor
+public class TenderController {
+
+	@Autowired
+	private TenderService tenderService;
+	private static final Logger logger = LoggerFactory.getLogger(TenderController.class);
+	
+	
+	@PostMapping
+	public ResponseEntity<ApiResponse<TenderResponseDTO>> createTender(@RequestBody TenderRequestDTO requestDTO){
+		try {
+			if (requestDTO == null) {
+	            ApiResponse<TenderResponseDTO> badRequest = ApiResponse.<TenderResponseDTO>builder()
+	                    .status(HttpStatus.BAD_REQUEST.name())
+	                    .message("Invalid tender request data.")
+	                    .payload(null)
+	                    .build();
+	            return ResponseEntity.badRequest().body(badRequest);
+	        }
+			TenderResponseDTO created = tenderService.createTender(requestDTO);
+			ApiResponse<TenderResponseDTO> response = ApiResponse.<TenderResponseDTO>builder()
+					.status(HttpStatus.CREATED.name())
+					.message("Tender created successfully")
+					.payload(created)
+					.build();
+			return ResponseEntity.status(HttpStatus.CREATED).body(response);
+		}catch (Exception e) {
+			logger.error("Error creating tender", e);
+			String userMessage = "Failed to create Tender. Please contact support.";
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ApiResponse.<TenderResponseDTO>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Failed to create Tender. Please contact support.")
+					.payload(null)
+					.build()
+					);
+		}
+	}
+	
+	@GetMapping
+	public ResponseEntity<ApiResponse<List<TenderResponseDTO>>> getAllTenders(){
+		try {
+			List<TenderResponseDTO> tenders = tenderService.getAllTenders();
+			return ResponseEntity.ok(
+					ApiResponse.<List<TenderResponseDTO>> builder()
+					.status(HttpStatus.OK.name())
+					.message("list of all tenders")
+					.payload(tenders)
+					.build()
+					);
+		}catch (Exception e) {
+			logger.error("Error retrieving tenders ",  e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+				ApiResponse.<List<TenderResponseDTO>>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Failed to retrieve tenders.")
+					.payload(null)
+					.build()
+					);
+		}
+	}
+	
+	@GetMapping("/search")
+	public ResponseEntity<ApiResponse<List<TenderResponseDTO>>> searchTenders(
+	        @RequestParam(name = "title", required = false) String title,
+	        @RequestParam(name= "status", required = false) String status) {
+	    
+		try {
+			List<TenderResponseDTO> results = tenderService.searchTenders(title, status);
+		    
+		    return ResponseEntity.ok(
+		        ApiResponse.<List<TenderResponseDTO>> builder()
+		            .status("OK")
+		            .message("Résultat de recherche")
+		            .payload(results)
+		            .build()
+		    ); 
+		} catch (Exception e) {
+			logger.error("Error retrieving tenders ",  e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+				ApiResponse.<List<TenderResponseDTO>>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Failed to retrieve tenders.")
+					.payload(null)
+					.build()
+					);
+		}
+		
+	    
+	}
+	
+	@GetMapping("/{id}")
+	public ResponseEntity<ApiResponse<TenderResponseDTO>> getTenderByID(@PathVariable("id") Long id) {
+		try {
+			TenderResponseDTO tender = tenderService.getById(id);
+			return ResponseEntity.ok(
+					ApiResponse.<TenderResponseDTO> builder()
+					.status(HttpStatus.OK.name())
+					.message("Tender")
+					.payload(tender)
+					.build()
+					);	
+		} catch (Exception e) {
+			logger.error("Error fetching tender by id: {} ", id,  e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+				ApiResponse.<TenderResponseDTO>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Tender not found with ID " + id)
+					.payload(null)
+					.build()
+					);
+		}
+	}
+	
+	
+	
+	@PutMapping("/{id}")
+	public ResponseEntity<ApiResponse<TenderResponseDTO>> updateTender(@PathVariable("id") Long id, @RequestBody TenderRequestDTO requestDTO) {
+		try {
+			TenderResponseDTO updated = tenderService.updateTender(id, requestDTO);
+			return ResponseEntity.ok(
+				ApiResponse.<TenderResponseDTO> builder()
+					.status(HttpStatus.OK.name())
+					.message("Tender updated succeefully")
+					.payload(updated)
+					.build()
+					);	
+		} catch (Exception e) {
+			logger.error("Error fetching tender by id: {} ", id,  e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+					ApiResponse.<TenderResponseDTO>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Failed to update Tender with ID " + id)
+					.payload(null)
+					.build()
+					);	
+		}
+	}
+	
+	@DeleteMapping("/{id}")
+	public ResponseEntity<ApiResponse<String>> deleteTender(@PathVariable("id") Long id){
+		try {
+			tenderService.deleteTender(id);
+			return ResponseEntity.ok(
+					ApiResponse.<String> builder()
+						.status(HttpStatus.OK.name())
+						.message("Tender deleted succeefully")
+						.payload(null)
+						.build()
+						);	
+		} catch (Exception e) {
+			logger.error("Error deleting tender with ID: {}", id, e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+					ApiResponse.<String>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Failed to delete Tender with ID " + id)
+					.payload(null)
+					.build()
+			);	
+		}
+	}
+	
+	
+	
+	
+}
