@@ -13,3 +13,10 @@ WHERE LOWER(t.title) LIKE '%serveur%'
 AND LOWER(s.name)= 'publié';
 
 
+-- searchTendersByDateRange
+SELECT *
+FROM tenders
+WHERE publication_date BETWEEN '2025-07-01' AND '2025-07-31';
+
+
+

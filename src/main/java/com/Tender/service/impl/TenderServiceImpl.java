@@ -1,5 +1,6 @@
 package com.Tender.service.impl;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -116,7 +117,9 @@ public class TenderServiceImpl implements TenderService{
 			throw new RuntimeException("Unable to retrieve tender with ID " + id);
 		}
 	}
-
+	
+	
+	
 	@Override
 	public TenderResponseDTO updateTender(Long id, TenderRequestDTO requestDTO) {
 		
@@ -174,7 +177,7 @@ public class TenderServiceImpl implements TenderService{
 	public List<TenderResponseDTO> searchTenders(String title, String statusName) {
 	
 		try {
-			logger.info("Recherche de tender avec title='{}' et status='{}'", title, statusName);
+			logger.info("search de tender with title='{}' and status='{}'", title, statusName);
 			if(title == null && statusName == null) {
 				throw new IllegalArgumentException("invalid title or status");
 			}
@@ -192,5 +195,29 @@ public class TenderServiceImpl implements TenderService{
 		}
 		
 	}
+	
+	@Override
+	public List<TenderResponseDTO> searchTendersByDateRange(LocalDate start, LocalDate end) {
+		
+		try {
+			logger.info("search tender with start= '{}' and end='{}' " , start, end);
+			if(start == null || end == null) {
+				throw new IllegalArgumentException("invalid start date or end date ");
+			}
+													
+			List<Tender> tenders = tenderRepository.findByPublicationDateBetween(start, end);
+			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
+			
+			logger.info("Tender searching with successfully : {} result find", response.size());
+			return response;
+		} catch (Exception e) {
+			logger.error("error searching tender with start date = '{}' and end date= '{}' ", start, end, e);
+			throw new RuntimeException("Unable to fetching with start date and end date " , e );
+		}
+		
+	}
+
+
+	
 
 }

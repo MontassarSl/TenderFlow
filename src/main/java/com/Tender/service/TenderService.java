@@ -1,5 +1,6 @@
 package com.Tender.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import com.Tender.dto.TenderRequestDTO;
@@ -15,5 +16,6 @@ public interface TenderService {
 	
 	
 	List<TenderResponseDTO> searchTenders(String title, String statusName);
+	List<TenderResponseDTO> searchTendersByDateRange(LocalDate start, LocalDate end);
 
 }

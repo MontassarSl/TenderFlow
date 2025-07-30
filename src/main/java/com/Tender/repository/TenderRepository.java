@@ -1,5 +1,6 @@
 package com.Tender.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -20,5 +21,7 @@ public interface TenderRepository extends JpaRepository<Tender, Long>{
 		       "WHERE (:title IS NULL OR LOWER(t.title) LIKE LOWER(CONCAT('%', :title, '%'))) " +
 		       "AND (:statusName IS NULL OR LOWER(t.status.name) = LOWER(:statusName))")
 	List<Tender> searchByTitleAndStatus(@Param("title") String title, @Param("statusName") String statusName);
+	
+	List<Tender> findByPublicationDateBetween(LocalDate start, LocalDate end);
 
 }

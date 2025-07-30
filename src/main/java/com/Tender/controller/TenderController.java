@@ -1,5 +1,6 @@
 package com.Tender.controller;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -100,7 +101,7 @@ public class TenderController {
 		    return ResponseEntity.ok(
 		        ApiResponse.<List<TenderResponseDTO>> builder()
 		            .status("OK")
-		            .message("Résultat de recherche")
+		            .message("result search")
 		            .payload(results)
 		            .build()
 		    ); 
@@ -113,9 +114,36 @@ public class TenderController {
 					.payload(null)
 					.build()
 					);
+		} 
+	}
+	
+	@GetMapping("/search-by-date")
+	public ResponseEntity<ApiResponse<List<TenderResponseDTO>>> searchByDate(
+			@RequestParam(name = "start", required =  false) LocalDate start,
+			@RequestParam(name = "end", required =  false) LocalDate end
+			){
+		
+		try {
+			List<TenderResponseDTO> results = tenderService.searchTendersByDateRange(start, end);
+			
+			return ResponseEntity.ok(
+			        ApiResponse.<List<TenderResponseDTO>> builder()
+			            .status("OK")
+			            .message("result search")
+			            .payload(results)
+			            .build()
+			    ); 
+		} catch (Exception e) {
+			logger.error("Error retrieving tenders ",  e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+				ApiResponse.<List<TenderResponseDTO>>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Failed to retrieve tenders.")
+					.payload(null)
+					.build()
+					);
 		}
 		
-	    
 	}
 	
 	@GetMapping("/{id}")
