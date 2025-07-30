@@ -193,7 +193,6 @@ public class TenderServiceImpl implements TenderService{
 			logger.error("error searching tender with title = '{}' and status= '{}' ", title, statusName, e);
 			throw new RuntimeException("Unable to fetching with title and status " , e );
 		}
-		
 	}
 	
 	@Override
@@ -214,8 +213,15 @@ public class TenderServiceImpl implements TenderService{
 			logger.error("error searching tender with start date = '{}' and end date= '{}' ", start, end, e);
 			throw new RuntimeException("Unable to fetching with start date and end date " , e );
 		}
-		
 	}
+	
+	
+	//---- n'importe quelle modification//---- n'importe quelle modification//---- n'importe quelle modification
+	//---- n'importe quelle modification
+	//---- n'importe quelle modification
+	//---- n'importe quelle modification
+	//---- n'importe quelle modification
+	//---- n'importe quelle modification
 
 
 	
