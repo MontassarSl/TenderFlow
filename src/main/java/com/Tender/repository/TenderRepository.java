@@ -23,11 +23,5 @@ public interface TenderRepository extends JpaRepository<Tender, Long>{
 	List<Tender> searchByTitleAndStatus(@Param("title") String title, @Param("statusName") String statusName);
 	
 	List<Tender> findByPublicationDateBetween(LocalDate start, LocalDate end);
-	
-	
-	//---- n'importe quelle modification
-	//---- n'importe quelle modification
-	//---- n'importe quelle modification
-	//---- n'importe quelle modification
 
 }

@@ -17,13 +17,5 @@ public interface TenderService {
 	
 	List<TenderResponseDTO> searchTenders(String title, String statusName);
 	List<TenderResponseDTO> searchTendersByDateRange(LocalDate start, LocalDate end);
-	
-	//---- n'importe quelle modification
-	//---- n'importe quelle modification
-	//---- n'importe quelle modification
-	//---- n'importe quelle modification
-	//---- n'importe quelle modification
-	//---- n'importe quelle modification
-	
 
 }
