@@ -143,8 +143,81 @@ public class TenderController {
 					.build()
 					);
 		}
-		
 	}
+	
+	@GetMapping("/ceraed-By")
+	public ResponseEntity<ApiResponse<List<TenderResponseDTO>>> searchByCreatedBy(
+			@RequestParam(name = "createdBy", required =  false) String createdBy){
+		
+		try {
+			List<TenderResponseDTO> results = tenderService.searchTendersByCreatedBy(createdBy);
+			return ResponseEntity.ok(
+			        ApiResponse.<List<TenderResponseDTO>> builder()
+			            .status("OK")
+			            .message("result search")
+			            .payload(results)
+			            .build()
+			    ); 
+		} catch (Exception e) {
+			logger.error("Error retrieving tenders ",  e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+				ApiResponse.<List<TenderResponseDTO>>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Failed to retrieve tenders.")
+					.payload(null)
+					.build()
+					);
+		}
+	}
+	
+	@GetMapping("/status-name")
+	public ResponseEntity<ApiResponse<List<TenderResponseDTO>>> searchByStatusName(
+			@RequestParam(name = "statusName", required =  false) String statusName){
+		
+		try {
+			List<TenderResponseDTO> results = tenderService.searchTenderWithdocumentAnbdStatus(statusName);
+			return ResponseEntity.ok(
+			        ApiResponse.<List<TenderResponseDTO>> builder()
+			            .status("OK")
+			            .message("result search")
+			            .payload(results)
+			            .build()
+			    ); 
+		} catch (Exception e) {
+			logger.error("Error retrieving tenders ",  e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+				ApiResponse.<List<TenderResponseDTO>>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Failed to retrieve tenders.")
+					.payload(null)
+					.build()
+					);
+		}
+	}
+	
+	@GetMapping("/status")
+	public ResponseEntity<ApiResponse<List<TenderResponseDTO>>> searchByStatus(@RequestParam(name="statusName" , required = false) String statusName){
+		try {
+			List<TenderResponseDTO> results = tenderService.searchTenderWithStatus(statusName);
+			return ResponseEntity.ok(
+			        ApiResponse.<List<TenderResponseDTO>> builder()
+		            .status("OK")
+		            .message("result search")
+		            .payload(results)
+		            .build()
+		    ); 
+		} catch (Exception e) {
+			logger.error("Error retrieving tenders ",  e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+				ApiResponse.<List<TenderResponseDTO>>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Failed to retrieve tenders.")
+					.payload(null)
+					.build()
+					);
+		}
+	}
+	
 	
 	@GetMapping("/{id}")
 	public ResponseEntity<ApiResponse<TenderResponseDTO>> getTenderByID(@PathVariable("id") Long id) {

@@ -12,11 +12,29 @@ JOIN tender_status s ON t.status_id = s.id
 WHERE LOWER(t.title) LIKE '%serveur%' 
 AND LOWER(s.name)= 'publié';
 
-
 -- searchTendersByDateRange
 SELECT *
 FROM tenders
 WHERE publication_date BETWEEN '2025-07-01' AND '2025-07-31';
+
+-- searchTendersByCreatedBy
+SELECT * FROM tenders t
+WHERE t.created_by = 'itprocurement@example.com'
+
+-- searchTenderWithdocumentAnbdStatus
+SELECT 
+  t.*,
+  d.*,
+  s.name AS status_name
+FROM tenders t
+JOIN tender_status s ON t.status_id = s.id
+JOIN tender_documents d ON d.tender_id = t.id
+WHERE LOWER(s.name) = LOWER('Clôturé');
+
+-- searchByStatus
+SELECT * FROM tenders t
+JOIN tender_status s ON t.status_id = s.id
+WHERE LOWER(s.name) = LOWER('Clôturé');
 
 
 

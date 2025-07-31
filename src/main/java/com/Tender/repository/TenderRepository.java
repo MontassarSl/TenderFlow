@@ -23,5 +23,13 @@ public interface TenderRepository extends JpaRepository<Tender, Long>{
 	List<Tender> searchByTitleAndStatus(@Param("title") String title, @Param("statusName") String statusName);
 	
 	List<Tender> findByPublicationDateBetween(LocalDate start, LocalDate end);
+	
+	List<Tender> findByCreatedBy(String createdBy);
+	
+	@Query("SELECT t FROM Tender t JOIN FETCH t.documents d JOIN t.status s WHERE LOWER(s.name) = LOWER(:statusName)")
+	List<Tender> findTendersWithDocumentsByStatus(@Param("statusName") String statusName);
+	
+	@Query("SELECT t FROM Tender t JOIN t.status s WHERE LOWER(s.name) = LOWER(:statusName)")
+	List<Tender> findTendersByStatus(@Param("statusName") String statusName);
 
 }

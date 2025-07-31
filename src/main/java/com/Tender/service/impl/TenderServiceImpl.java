@@ -185,7 +185,6 @@ public class TenderServiceImpl implements TenderService{
 			
 			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
 			 
-			
 			logger.info("Tender searching with successfully : {} result find", response.size());
 			
 			return response;
@@ -193,7 +192,6 @@ public class TenderServiceImpl implements TenderService{
 			logger.error("error searching tender with title = '{}' and status= '{}' ", title, statusName, e);
 			throw new RuntimeException("Unable to fetching with title and status " , e );
 		}
-		
 	}
 	
 	@Override
@@ -214,10 +212,62 @@ public class TenderServiceImpl implements TenderService{
 			logger.error("error searching tender with start date = '{}' and end date= '{}' ", start, end, e);
 			throw new RuntimeException("Unable to fetching with start date and end date " , e );
 		}
-		
+	}
+
+	@Override
+	public List<TenderResponseDTO> searchTendersByCreatedBy(String createdBy) {
+	
+		try {
+			logger.info("search tender with createdBy = '{}'", createdBy);
+			if(createdBy == null || createdBy.isEmpty()) {
+				throw new IllegalArgumentException("created by must nut null or blank");
+			}
+			List<Tender> tenders = tenderRepository.findByCreatedBy(createdBy);
+			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
+			
+			logger.info("Tender searching with successfyly :{} result find" , response.size());
+			return response;
+		} catch (Exception e) {
+			logger.error("error searching tender with createdBy  = '{}' ", createdBy,  e);
+			throw new RuntimeException("Unable to fetching with createdBy " , e );
+		}	
+	}
+
+	@Override
+	public List<TenderResponseDTO> searchTenderWithdocumentAnbdStatus(String statusName) {
+		try {
+			logger.info("search tender with statusName = '{}'", statusName);
+			
+			List<Tender> tenders = tenderRepository.findTendersWithDocumentsByStatus(statusName);
+			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
+			
+			logger.info("Tender searching with successfyly :{} result find" , response.size());
+			return response;
+			
+		} catch (Exception e) {
+			logger.error("error searching tender with statusName  = '{}' ", statusName,  e);
+			throw new RuntimeException("Unable to fetching with statusName " , e );
+		}
+	}
+
+	@Override
+	public List<TenderResponseDTO> searchTenderWithStatus(String statusName) {
+		try {
+			logger.info("search tender with statusName = '{}' ", statusName);
+			
+			List<Tender> tenders = tenderRepository.findTendersByStatus(statusName);
+			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
+			
+			logger.info("Tender searching with successfuly : {} result find ", response.size());
+			return response;
+		} catch (Exception e) {
+			logger.info("error searching with statusName = '{}' ", statusName, e);
+			throw new RuntimeException("unable to fetching with statusName", e);
+		}
 	}
 
 
+	
 	
 
 }

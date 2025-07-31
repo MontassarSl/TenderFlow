@@ -17,5 +17,9 @@ public interface TenderService {
 	
 	List<TenderResponseDTO> searchTenders(String title, String statusName);
 	List<TenderResponseDTO> searchTendersByDateRange(LocalDate start, LocalDate end);
+	List<TenderResponseDTO> searchTendersByCreatedBy(String createdBy);
+	List<TenderResponseDTO> searchTenderWithdocumentAnbdStatus(String statusName);
+	List<TenderResponseDTO> searchTenderWithStatus(String statusName);
+	
 
 }
