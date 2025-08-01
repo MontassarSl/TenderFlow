@@ -267,6 +267,22 @@ public class TenderServiceImpl implements TenderService{
 	}
 
 
+	/*
+	 * 
+	 * 
+	 * n'importe quelle modification
+	 * 
+	 * *//*
+	 * 
+	 * 
+	 * n'importe quelle modification
+	 * 
+	 * *//*
+	 * 
+	 * 
+	 * n'importe quelle modification
+	 * 
+	 * */
 	
 	
 

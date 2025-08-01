@@ -21,5 +21,12 @@ public interface TenderService {
 	List<TenderResponseDTO> searchTenderWithdocumentAnbdStatus(String statusName);
 	List<TenderResponseDTO> searchTenderWithStatus(String statusName);
 	
+	/*
+	 * 
+	 * 
+	 * n'importe quelle modification
+	 * 
+	 * */
+	
 
 }

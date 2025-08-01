@@ -31,5 +31,13 @@ public interface TenderRepository extends JpaRepository<Tender, Long>{
 	
 	@Query("SELECT t FROM Tender t JOIN t.status s WHERE LOWER(s.name) = LOWER(:statusName)")
 	List<Tender> findTendersByStatus(@Param("statusName") String statusName);
+	
+	/*
+	 * 
+	 * 
+	 * n'importe quelle modification
+	 * 
+	 * */
+	 
 
 }
