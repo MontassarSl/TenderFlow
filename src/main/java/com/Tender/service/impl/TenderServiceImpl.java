@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.rest.webmvc.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.Tender.dto.StatusDocumentCountDTO;
 import com.Tender.dto.TenderRequestDTO;
 import com.Tender.dto.TenderResponseDTO;
 import com.Tender.entity.Tender;
@@ -264,6 +265,12 @@ public class TenderServiceImpl implements TenderService{
 			logger.info("error searching with statusName = '{}' ", statusName, e);
 			throw new RuntimeException("unable to fetching with statusName", e);
 		}
+	}
+
+	@Override
+	public List<StatusDocumentCountDTO> countDocumentByStatus() {
+		// TODO Auto-generated method stub
+		return tenderRepository.countDucumentByStatus();
 	}
 
 

@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import com.Tender.dto.StatusDocumentCountDTO;
 import com.Tender.entity.Tender;
 import com.Tender.entity.TenderStatus;
 
@@ -31,5 +32,13 @@ public interface TenderRepository extends JpaRepository<Tender, Long>{
 	
 	@Query("SELECT t FROM Tender t JOIN t.status s WHERE LOWER(s.name) = LOWER(:statusName)")
 	List<Tender> findTendersByStatus(@Param("statusName") String statusName);
+	
+	
+	@Query("SELECT new com.Tender.dto.StatusDocumentCountDTO(s.name, COUNT(d)) " +
+	           "FROM Tender t " +
+	           "JOIN t.status s " +
+	           "LEFT JOIN t.documents d " +
+	           "GROUP BY s.name")
+	List<StatusDocumentCountDTO> countDucumentByStatus();
 
 }

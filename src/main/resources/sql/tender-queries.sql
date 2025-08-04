@@ -36,5 +36,14 @@ SELECT * FROM tenders t
 JOIN tender_status s ON t.status_id = s.id
 WHERE LOWER(s.name) = LOWER('Clôturé');
 
+-- count document by status
+SELECT
+s."name" AS status_name,
+COUNT(d.id) AS document_count
+FROM tenders t
+JOIN tender_status s ON t.status_id = s.id
+LEFT JOIN tender_documents d ON d.tender_id = t.id
+GROUP BY s.name
+
 
 

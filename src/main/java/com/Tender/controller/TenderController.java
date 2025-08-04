@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.Tender.dto.StatusDocumentCountDTO;
 import com.Tender.dto.TenderRequestDTO;
 import com.Tender.dto.TenderResponseDTO;
 import com.Tender.service.TenderService;
@@ -290,7 +291,31 @@ public class TenderController {
 		}
 	}
 	
+	@GetMapping("/status_docuemnts_count")
+	public ResponseEntity<ApiResponse<List<StatusDocumentCountDTO>>> countDocumentByStatus(){
+		try {
+			List<StatusDocumentCountDTO> results =  tenderService.countDocumentByStatus();
+			return ResponseEntity.ok(
+			        ApiResponse.<List<StatusDocumentCountDTO>> builder()
+			            .status("OK")
+			            .message("result search")
+			            .payload(results)
+			            .build()
+			    ); 
+		} catch (Exception e) {
+			logger.error("Error retrieving tenders ",  e);
+			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+				ApiResponse.<List<StatusDocumentCountDTO>>builder()
+					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
+					.message("Failed to retrieve tenders.")
+					.payload(null)
+					.build()
+					);
+		}
+	}
 	
+	
+
 	
 	
 }

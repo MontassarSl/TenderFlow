@@ -3,6 +3,7 @@ package com.Tender.service;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.Tender.dto.StatusDocumentCountDTO;
 import com.Tender.dto.TenderRequestDTO;
 import com.Tender.dto.TenderResponseDTO;
 
@@ -20,6 +21,8 @@ public interface TenderService {
 	List<TenderResponseDTO> searchTendersByCreatedBy(String createdBy);
 	List<TenderResponseDTO> searchTenderWithdocumentAnbdStatus(String statusName);
 	List<TenderResponseDTO> searchTenderWithStatus(String statusName);
+	List<StatusDocumentCountDTO> countDocumentByStatus();
+	
 	
 
 }
