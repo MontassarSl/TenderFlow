@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.rest.webmvc.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.Tender.Exception.TenderDocumentServiceException;
 import com.Tender.dto.StatusDocumentCountDTO;
 import com.Tender.dto.TenderRequestDTO;
 import com.Tender.dto.TenderResponseDTO;
@@ -65,7 +66,7 @@ public class TenderServiceImpl implements TenderService{
 			return mapToResponse(saved);
 		} catch (Exception e) {
 			logger.error("Error creating tender" , e);
-			throw new RuntimeException("Unable to create tender. please try again ");
+			throw new TenderDocumentServiceException("Unable to create tender. please try again ", e);
 		}
 	}
 	
@@ -96,10 +97,10 @@ public class TenderServiceImpl implements TenderService{
 			if(tenders.isEmpty()) {
 				logger.warn("No tenders found in the system");
 			}
-			return tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
+			return tenders.stream().map(this::mapToResponse).toList();
 		} catch (Exception e) {
 			logger.error("Error fetching all tenders" , e);
-			throw new RuntimeException("Unable to fetch tenders at this time.");
+			throw new TenderDocumentServiceException("Unable to fetch tenders at this time.", e);
 		}
 	}
 
@@ -115,7 +116,7 @@ public class TenderServiceImpl implements TenderService{
 			return mapToResponse(tender);
 		} catch (Exception e) {
 			logger.error("Error fetching tender with ID: {}" , id, e);
-			throw new RuntimeException("Unable to retrieve tender with ID " + id);
+			throw new TenderDocumentServiceException("Unable to retrieve tender with ID " + id, e);
 		}
 	}
 	
@@ -153,7 +154,7 @@ public class TenderServiceImpl implements TenderService{
 			return mapToResponse(updetedTender);
 		} catch (Exception e) {
 			logger.error("Error updating tender with ID: {}" , id, e);
-			throw new RuntimeException("Unable to update tender with ID " + id);
+			throw new TenderDocumentServiceException("Unable to update tender with ID " + id, e);
 		}
 	}
 
@@ -170,7 +171,7 @@ public class TenderServiceImpl implements TenderService{
 			logger.info("Tender deleted successfully with ID: {} ", id);
 		} catch (Exception e) {
 			logger.error("Error deleting tender with ID: {}", id , e);
-			throw new RuntimeException("Unable to delete tender with ID " + id);
+			throw new TenderDocumentServiceException("Unable to delete tender with ID " + id, e);
 		}
 	}
 
@@ -184,14 +185,14 @@ public class TenderServiceImpl implements TenderService{
 			}
 			List<Tender> tenders = tenderRepository.searchByTitleAndStatus(title, statusName);
 			
-			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
+			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).toList();
 			 
 			logger.info("Tender searching with successfully : {} result find", response.size());
 			
 			return response;
 		} catch (Exception e) {
 			logger.error("error searching tender with title = '{}' and status= '{}' ", title, statusName, e);
-			throw new RuntimeException("Unable to fetching with title and status " , e );
+			throw new TenderDocumentServiceException("Unable to fetching with title and status " , e );
 		}
 	}
 	
@@ -205,13 +206,13 @@ public class TenderServiceImpl implements TenderService{
 			}
 													
 			List<Tender> tenders = tenderRepository.findByPublicationDateBetween(start, end);
-			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
+			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).toList();
 			
 			logger.info("Tender searching with successfully : {} result find", response.size());
 			return response;
 		} catch (Exception e) {
 			logger.error("error searching tender with start date = '{}' and end date= '{}' ", start, end, e);
-			throw new RuntimeException("Unable to fetching with start date and end date " , e );
+			throw new TenderDocumentServiceException("Unable to fetching with start date and end date " , e );
 		}
 	}
 
@@ -224,13 +225,13 @@ public class TenderServiceImpl implements TenderService{
 				throw new IllegalArgumentException("created by must nut null or blank");
 			}
 			List<Tender> tenders = tenderRepository.findByCreatedBy(createdBy);
-			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
+			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).toList();
 			
 			logger.info("Tender searching with successfyly :{} result find" , response.size());
 			return response;
 		} catch (Exception e) {
 			logger.error("error searching tender with createdBy  = '{}' ", createdBy,  e);
-			throw new RuntimeException("Unable to fetching with createdBy " , e );
+			throw new TenderDocumentServiceException("Unable to fetching with createdBy " , e );
 		}	
 	}
 
@@ -240,14 +241,14 @@ public class TenderServiceImpl implements TenderService{
 			logger.info("search tender with statusName = '{}'", statusName);
 			
 			List<Tender> tenders = tenderRepository.findTendersWithDocumentsByStatus(statusName);
-			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
+			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).toList();
 			
 			logger.info("Tender searching with successfyly :{} result find" , response.size());
 			return response;
 			
 		} catch (Exception e) {
 			logger.error("error searching tender with statusName  = '{}' ", statusName,  e);
-			throw new RuntimeException("Unable to fetching with statusName " , e );
+			throw new TenderDocumentServiceException("Unable to fetching with statusName " , e );
 		}
 	}
 
@@ -257,19 +258,18 @@ public class TenderServiceImpl implements TenderService{
 			logger.info("search tender with statusName = '{}' ", statusName);
 			
 			List<Tender> tenders = tenderRepository.findTendersByStatus(statusName);
-			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).collect(Collectors.toList());
+			List<TenderResponseDTO> response = tenders.stream().map(this::mapToResponse).toList();
 			
 			logger.info("Tender searching with successfuly : {} result find ", response.size());
 			return response;
 		} catch (Exception e) {
 			logger.info("error searching with statusName = '{}' ", statusName, e);
-			throw new RuntimeException("unable to fetching with statusName", e);
+			throw new TenderDocumentServiceException("unable to fetching with statusName", e);
 		}
 	}
 
 	@Override
 	public List<StatusDocumentCountDTO> countDocumentByStatus() {
-		// TODO Auto-generated method stub
 		return tenderRepository.countDucumentByStatus();
 	}
 

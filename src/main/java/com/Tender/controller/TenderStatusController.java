@@ -140,28 +140,7 @@ public class TenderStatusController {
 	}
 	
 	
-//	@DeleteMapping("/{id}")
-//	public ResponseEntity<ApiResponse<String>> deletingStatus(@PathVariable("id") Long id){
-//		try {
-//			tenderStatusService.deleteStatus(id);
-//			return ResponseEntity.ok(
-//					ApiResponse.<String> builder()
-//						.status(HttpStatus.OK.name())
-//						.message("Tender deleted succeefully")
-//						.payload(null)
-//						.build()
-//						);	
-//		} catch (Exception e) {
-//			logger.error("Error deleting tender with ID: {}", id, e);
-//			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-//					ApiResponse.<String>builder()
-//					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
-//					.message("Failed to delete Status with ID " + id)
-//					.payload(null)
-//					.build()
-//			);	
-//		}
-//	}
+
 	
 	
 	@DeleteMapping("/{id}")

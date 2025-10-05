@@ -35,6 +35,9 @@ public class TenderDocumentController {
 	private TenderDocumentService tenderDocumentService;
 	private static final Logger logger = LoggerFactory.getLogger(TenderDocumentController.class);
 	
+	private static final String ERROR_RETRIEVING_TENDERS_DOCUMENTS = "Error retrieving documents ";
+    
+	
 	@PostMapping
     public ResponseEntity<ApiResponse<TenderDocumentResponseDTO>> createTenderDocument(
             @RequestBody TenderDocumentRequestDTO requestDTO) {
@@ -58,7 +61,6 @@ public class TenderDocumentController {
 	        return ResponseEntity.status(HttpStatus.CREATED).body(response);
 		} catch (Exception e) {
 			logger.error("Error creating tender document", e);
-			String userMessage = "Failed to create Tender document. Please contact support.";
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ApiResponse.<TenderDocumentResponseDTO>builder()
 					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
 					.message("Failed to create Tender document. Please contact support.")
@@ -82,7 +84,7 @@ public class TenderDocumentController {
 					.build()
 					);
 		} catch (Exception e) {
-			logger.error("Error retrieving documents " , e);
+			logger.error("ERROR_RETRIEVING_TENDERS_DOCUMENTS " , e);
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
 					ApiResponse.<List<TenderDocumentResponseDTO>> builder()
 					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())

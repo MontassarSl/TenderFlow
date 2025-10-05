@@ -10,6 +10,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.rest.webmvc.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.Tender.Exception.TenderDocumentServiceException;
 import com.Tender.dto.TenderStatusRequestDTO;
 import com.Tender.dto.TenderStatusResponseDTO;
 import com.Tender.entity.TenderStatus;
@@ -50,7 +51,7 @@ public class TenderStatusServiceImpl implements TenderStatusService{
 			return mapToResponse(saved);
 		} catch (Exception e) {
 			logger.error("Error creating tender" , e);
-			throw new RuntimeException("Unable to create tender. please try again ");
+			throw new TenderDocumentServiceException("Unable to create tender. please try again ", e);
 		}
 	}
 	
@@ -70,10 +71,10 @@ public class TenderStatusServiceImpl implements TenderStatusService{
 			if(status.isEmpty()) {
 				logger.warn("No status found in the system");
 			}
-			return status.stream().map(this::mapToResponse).collect(Collectors.toList());
+			return status.stream().map(this::mapToResponse).toList();
 		} catch (Exception e) {
 			logger.error("Error fetching all status" , e);
-			throw new RuntimeException("Unable to fetch status at this time.");
+			throw new TenderDocumentServiceException("Unable to fetch status at this time.", e);
 		}
 	}
 
@@ -89,7 +90,7 @@ public class TenderStatusServiceImpl implements TenderStatusService{
 			return mapToResponse(status);
 		} catch (Exception e) {
 			logger.error("Error fetching status with ID: {}" , id, e);
-			throw new RuntimeException("Unable to retrieve status with ID " + id);
+			throw new TenderDocumentServiceException("Unable to retrieve status with ID " + id, e);
 		}
 	}
 
@@ -115,30 +116,9 @@ public class TenderStatusServiceImpl implements TenderStatusService{
 			return mapToResponse(updated);
 		} catch (Exception e) {
 			logger.info("Error updating Status with ID: {} ", id , e);
-			throw new RuntimeException("Unable to update status with ID " + id);
+			throw new TenderDocumentServiceException("Unable to update status with ID " + id, e);
 		}
 	}
-
-//	@Override
-//	public void deleteStatus(Long id) {
-//		try {
-//			logger.info("Deleting status with ID: {}", id);
-//			if(id == null || id <= 0) {
-//				throw new IllegalArgumentException("Invalid ID provider for deletion ");
-//			}
-//			
-//			TenderStatus status = tenderStatusRepository.findById(id)
-//					.orElseThrow(() -> new ResourceNotFoundException("status not found with ID: " + id));
-//			
-//			tenderStatusRepository.delete(status);
-//			
-//			logger.info("Status deleted successfully with ID: {}", id);
-//		} catch (Exception e) {
-//			logger.error("Error deleting status with ID: {}", id, e);
-//			throw new RuntimeException("Unable to delete tender with ID " +id);
-//		}
-//		
-//	}
 	
 	@Override
 	public void deleteStatus(Long id) {
@@ -168,7 +148,7 @@ public class TenderStatusServiceImpl implements TenderStatusService{
 	        throw new IllegalStateException("Cannot delete status because it is still referenced.");
 	    } catch (Exception e) {
 	        logger.error("Unexpected error while deleting status with ID: {}", id, e);
-	        throw new RuntimeException("Unable to delete status with ID " + id);
+	        throw new TenderDocumentServiceException("Unable to delete status with ID " + id, e);
 	    }
 	}
 

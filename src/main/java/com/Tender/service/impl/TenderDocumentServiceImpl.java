@@ -6,9 +6,11 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.data.rest.webmvc.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.Tender.Exception.TenderDocumentServiceException;
 import com.Tender.dto.TenderDocumentRequestDTO;
 import com.Tender.dto.TenderDocumentResponseDTO;
 import com.Tender.entity.Tender;
@@ -57,7 +59,7 @@ public class TenderDocumentServiceImpl implements TenderDocumentService{
 		} catch (Exception e) {
 			
 			logger.error("Error creating document", e);
-			throw new RuntimeException("Unable to create document, please try again");
+			throw new TenderDocumentServiceException("Unable to create document, please try again",e);
 		} 
     }
 	
@@ -71,7 +73,7 @@ public class TenderDocumentServiceImpl implements TenderDocumentService{
                 .build();
 	}
 
-
+	
 	@Override
 	public List<TenderDocumentResponseDTO> getAllDocuments() {
 		try {
@@ -81,11 +83,20 @@ public class TenderDocumentServiceImpl implements TenderDocumentService{
 			if(documents.isEmpty()) {
 				logger.warn("No documents found in the system");
 			}
-			return documents.stream().map(this::mapToResponse).collect(Collectors.toList());
-		} catch (Exception e) {
-			logger.error("Error fetching all documents", e);
-			throw new RuntimeException("Unable to fetch documents at this time.");
-		}
+			return documents.stream().map(this::mapToResponse).toList();
+		} catch (ResourceNotFoundException e) {
+	        // Si un "not found" remonte, on la relance telle quelle (spécifique)
+	        throw e;
+
+	    } catch (DataAccessException e) {
+	        // Si erreur BD
+	        logger.error("Database error while fetching documents", e);
+	        throw new TenderDocumentServiceException("Database error while fetching documents", e);
+
+	    } catch (Exception e) {
+	        logger.error("Unexpected error fetching all documents", e);
+	        throw new TenderDocumentServiceException("Unexpected error while fetching documents", e);
+	    }
 	}
 
 
@@ -100,7 +111,7 @@ public class TenderDocumentServiceImpl implements TenderDocumentService{
 			return mapToResponse(document);
 		} catch (Exception e) {
 			logger.error("Error fetching documents with ID: {} ", id , e);
-			throw new RuntimeException("Unable to retrieve documents with ID " +id);
+			throw new TenderDocumentServiceException("Unable to retrieve documents with ID " +id, e);
 		}
 	}
 
@@ -136,7 +147,7 @@ public class TenderDocumentServiceImpl implements TenderDocumentService{
 			return mapToResponse(uddatedDocument);
 		} catch (Exception e) {
 			logger.error("Error updating tender document with ID: {}" , id, e);
-			throw new RuntimeException("Unable to update tender document with ID " + id);
+			throw new TenderDocumentServiceException("Unable to update tender document with ID " + id, e);
 		}
 	}
 
@@ -155,7 +166,7 @@ public class TenderDocumentServiceImpl implements TenderDocumentService{
 			logger.info("document deleted successfullu with ID: {} ", id);
 		} catch (Exception e) {
 			logger.error("Error deleting document with ID: {}", id , e);
-			throw new RuntimeException("Unable to delete document with ID " + id);
+			throw new TenderDocumentServiceException("Unable to delete document with ID " + id , e);
 		}
 		
 	}

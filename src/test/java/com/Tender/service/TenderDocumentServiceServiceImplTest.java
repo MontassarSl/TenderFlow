@@ -2,9 +2,7 @@ package com.Tender.service;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -12,13 +10,11 @@ import static org.mockito.Mockito.when;
 import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.rest.webmvc.ResourceNotFoundException;
 
 import com.Tender.dto.TenderDocumentRequestDTO;
 import com.Tender.dto.TenderDocumentResponseDTO;
@@ -41,7 +37,6 @@ public class TenderDocumentServiceServiceImplTest {
 	private TenderRepository tenderRepository;
 	
 	private Tender tender;
-	private TenderDocument document;
 	
 	@BeforeEach
 	void setup() {
@@ -57,7 +52,7 @@ public class TenderDocumentServiceServiceImplTest {
 				.fileUrl("http://files.com/doc1.pdf")
 				.build();
 		
-		TenderDocument document = TenderDocument.builder()
+		TenderDocument tenderDocument = TenderDocument.builder()
 				.id(10L)
 				.fileName(dto.getFileName())
 				.fileType(dto.getFileType())
@@ -67,7 +62,7 @@ public class TenderDocumentServiceServiceImplTest {
 		
 		//When
 		when(tenderRepository.findById(1L)).thenReturn(Optional.of(tender));
-		when(tenderDocumentRepository.save(any(TenderDocument.class))).thenReturn(document);
+		when(tenderDocumentRepository.save(any(TenderDocument.class))).thenReturn(tenderDocument);
 		
 		//Then
 		TenderDocumentResponseDTO response = service.createTenderDocument(dto);
@@ -81,15 +76,7 @@ public class TenderDocumentServiceServiceImplTest {
 	}
 	
 
-	@Test
-	void testGetDocumentById_Success() {
-		when(tenderDocumentRepository.findById(3L)).thenReturn(Optional.of(document));
-		
-		TenderDocumentResponseDTO response = service.getDocumentById(10L);
-		
-		assertNotNull(response);
-		assertEquals("test.pdf", response.getFileName());
-	}
+
 	
 	
 

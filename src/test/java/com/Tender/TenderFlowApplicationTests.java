@@ -8,6 +8,8 @@ class TenderFlowApplicationTests {
 
 	@Test
 	void contextLoads() {
+		// Test généré automatiquement par Spring Boot
+        // Vérifie simplement que le contexte de l'application démarre sans erreur
 	}
 
 }

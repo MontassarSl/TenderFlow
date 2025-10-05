@@ -37,6 +37,11 @@ public class TenderController {
 	private TenderService tenderService;
 	private static final Logger logger = LoggerFactory.getLogger(TenderController.class);
 	
+	private static final String ERROR_RETRIEVING_TENDERS = "Error retrieving tenders ";
+    private static final String FAILED_RETRIEVE_MESSAGE = "Failed to retrieve tenders.";
+    private static final String RESULT_SEARCH = "result search";
+    private static final String STATUS_OK = "OK";
+	
 	
 	@PostMapping
 	public ResponseEntity<ApiResponse<TenderResponseDTO>> createTender(@RequestBody TenderRequestDTO requestDTO){
@@ -58,7 +63,6 @@ public class TenderController {
 			return ResponseEntity.status(HttpStatus.CREATED).body(response);
 		}catch (Exception e) {
 			logger.error("Error creating tender", e);
-			String userMessage = "Failed to create Tender. Please contact support.";
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ApiResponse.<TenderResponseDTO>builder()
 					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
 					.message("Failed to create Tender. Please contact support.")
@@ -80,11 +84,11 @@ public class TenderController {
 					.build()
 					);
 		}catch (Exception e) {
-			logger.error("Error retrieving tenders ",  e);
+			logger.error(ERROR_RETRIEVING_TENDERS,  e);
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
 				ApiResponse.<List<TenderResponseDTO>>builder()
 					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
-					.message("Failed to retrieve tenders.")
+					.message(FAILED_RETRIEVE_MESSAGE)
 					.payload(null)
 					.build()
 					);
@@ -101,17 +105,17 @@ public class TenderController {
 		    
 		    return ResponseEntity.ok(
 		        ApiResponse.<List<TenderResponseDTO>> builder()
-		            .status("OK")
-		            .message("result search")
+		            .status(STATUS_OK)
+		            .message(RESULT_SEARCH)
 		            .payload(results)
 		            .build()
 		    ); 
 		} catch (Exception e) {
-			logger.error("Error retrieving tenders ",  e);
+			logger.error(ERROR_RETRIEVING_TENDERS,  e);
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
 				ApiResponse.<List<TenderResponseDTO>>builder()
 					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
-					.message("Failed to retrieve tenders.")
+					.message(FAILED_RETRIEVE_MESSAGE)
 					.payload(null)
 					.build()
 					);
@@ -129,17 +133,17 @@ public class TenderController {
 			
 			return ResponseEntity.ok(
 			        ApiResponse.<List<TenderResponseDTO>> builder()
-			            .status("OK")
-			            .message("result search")
+			            .status(STATUS_OK)
+			            .message(RESULT_SEARCH)
 			            .payload(results)
 			            .build()
 			    ); 
 		} catch (Exception e) {
-			logger.error("Error retrieving tenders ",  e);
+			logger.error(ERROR_RETRIEVING_TENDERS,  e);
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
 				ApiResponse.<List<TenderResponseDTO>>builder()
 					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
-					.message("Failed to retrieve tenders.")
+					.message(FAILED_RETRIEVE_MESSAGE)
 					.payload(null)
 					.build()
 					);
@@ -154,17 +158,17 @@ public class TenderController {
 			List<TenderResponseDTO> results = tenderService.searchTendersByCreatedBy(createdBy);
 			return ResponseEntity.ok(
 			        ApiResponse.<List<TenderResponseDTO>> builder()
-			            .status("OK")
-			            .message("result search")
+			            .status(STATUS_OK)
+			            .message(RESULT_SEARCH)
 			            .payload(results)
 			            .build()
 			    ); 
 		} catch (Exception e) {
-			logger.error("Error retrieving tenders ",  e);
+			logger.error(ERROR_RETRIEVING_TENDERS,  e);
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
 				ApiResponse.<List<TenderResponseDTO>>builder()
 					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
-					.message("Failed to retrieve tenders.")
+					.message(FAILED_RETRIEVE_MESSAGE)
 					.payload(null)
 					.build()
 					);
@@ -179,17 +183,17 @@ public class TenderController {
 			List<TenderResponseDTO> results = tenderService.searchTenderWithdocumentAnbdStatus(statusName);
 			return ResponseEntity.ok(
 			        ApiResponse.<List<TenderResponseDTO>> builder()
-			            .status("OK")
-			            .message("result search")
+			            .status(STATUS_OK)
+			            .message(RESULT_SEARCH)
 			            .payload(results)
 			            .build()
 			    ); 
 		} catch (Exception e) {
-			logger.error("Error retrieving tenders ",  e);
+			logger.error(ERROR_RETRIEVING_TENDERS,  e);
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
 				ApiResponse.<List<TenderResponseDTO>>builder()
 					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
-					.message("Failed to retrieve tenders.")
+					.message(FAILED_RETRIEVE_MESSAGE)
 					.payload(null)
 					.build()
 					);
@@ -202,17 +206,17 @@ public class TenderController {
 			List<TenderResponseDTO> results = tenderService.searchTenderWithStatus(statusName);
 			return ResponseEntity.ok(
 			        ApiResponse.<List<TenderResponseDTO>> builder()
-		            .status("OK")
-		            .message("result search")
+		            .status(STATUS_OK)
+		            .message(RESULT_SEARCH)
 		            .payload(results)
 		            .build()
 		    ); 
 		} catch (Exception e) {
-			logger.error("Error retrieving tenders ",  e);
+			logger.error(ERROR_RETRIEVING_TENDERS,  e);
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
 				ApiResponse.<List<TenderResponseDTO>>builder()
 					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
-					.message("Failed to retrieve tenders.")
+					.message(FAILED_RETRIEVE_MESSAGE)
 					.payload(null)
 					.build()
 					);
@@ -297,17 +301,17 @@ public class TenderController {
 			List<StatusDocumentCountDTO> results =  tenderService.countDocumentByStatus();
 			return ResponseEntity.ok(
 			        ApiResponse.<List<StatusDocumentCountDTO>> builder()
-			            .status("OK")
-			            .message("result search")
+			            .status(STATUS_OK)
+			            .message(RESULT_SEARCH)
 			            .payload(results)
 			            .build()
 			    ); 
 		} catch (Exception e) {
-			logger.error("Error retrieving tenders ",  e);
+			logger.error(ERROR_RETRIEVING_TENDERS,  e);
 			return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
 				ApiResponse.<List<StatusDocumentCountDTO>>builder()
 					.status(HttpStatus.INTERNAL_SERVER_ERROR.name())
-					.message("Failed to retrieve tenders.")
+					.message(FAILED_RETRIEVE_MESSAGE)
 					.payload(null)
 					.build()
 					);
