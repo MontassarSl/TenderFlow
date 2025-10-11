@@ -2,5 +2,5 @@ projectKey=TenderFlow
 serverUrl=http://localhost:9000
 serverVersion=25.9.0.112764
 dashboardUrl=http://localhost:9000/dashboard?id=TenderFlow
-ceTaskId=ba0056da-c88a-413b-b5ef-04ae381550c9
-ceTaskUrl=http://localhost:9000/api/ce/task?id=ba0056da-c88a-413b-b5ef-04ae381550c9
+ceTaskId=8f193ad3-4b10-4b66-b1e2-c9385b93851b
+ceTaskUrl=http://localhost:9000/api/ce/task?id=8f193ad3-4b10-4b66-b1e2-c9385b93851b
