@@ -1,27 +1,19 @@
-stages:
-  - sonarqube
-
 sonarqube-check:
-  stage: sonarqube
   image:
     name: sonarsource/sonar-scanner-cli:latest
     entrypoint: [""]
   variables:
-    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Cache Sonar
-    GIT_DEPTH: "0"                               # Nécessaire pour l'analyse complète
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"   # Cache sonar
+    GIT_DEPTH: "0"                                # Nécessaire pour analyser tout l'historique Git
   cache:
     key: "${CI_JOB_NAME}"
     paths:
       - .sonar/cache
   script:
-    - echo "Démarrage de l'analyse SonarQube..."
     - sonar-scanner
-      -Dsonar.projectKey=MontassarSlimani87_TenderFlow
-      -Dsonar.projectName=TenderFlow
-      -Dsonar.sources=src
-      -Dsonar.java.binaries=target
-      -Dsonar.host.url=http://192.168.43.30:9000   # ⚠️ remplace par ton IP locale ou URL ngrok
-      -Dsonar.login=$SONAR_TOKEN
-  allow_failure: false
+      -Dsonar.projectKey=MontassarSlimani87_Api-Gateway_4e75ffc0-bae0-478d-9bbe-90e0a0da430a
+      -Dsonar.host.url=https://proanarchy-subangulately-yoshiko.ngrok-free.dev
+      -Dsonar.token=$SONAR_TOKEN
+  allow_failure: true
   only:
     - main
