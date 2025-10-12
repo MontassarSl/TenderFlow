@@ -27,7 +27,9 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-  - sonar-scanner -Dsonar.projectKey=MontassarSlimani87_Api-Gateway_4e75ffc0-bae0-478d-9bbe-90e0a0da430a \
+  - |
+    sonar-scanner \
+      -Dsonar.projectKey=MontassarSlimani87_Api-Gateway_4e75ffc0-bae0-478d-9bbe-90e0a0da430a \
       -Dsonar.host.url=$SONAR_HOST_URL \
       -Dsonar.login=$SONAR_TOKEN \
       -Dsonar.java.binaries=target/classes
