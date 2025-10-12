@@ -20,7 +20,7 @@ sonarqube-check:
   variables:
     SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
     GIT_DEPTH: "0"
-    SONAR_HOST_URL: "http://sonarqube:9000" # ou http://localhost:9000 si le runner est sur la même machine
+    SONAR_HOST_URL: "http://host.docker.internal:9000" # Si Linux, remplacer par l'IP de la machine
     SONAR_TOKEN: "sqp_ce60a7c51198222d4231c9144466e33d07b09beb"
   cache:
     key: "${CI_JOB_NAME}"
