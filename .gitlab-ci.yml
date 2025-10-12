@@ -2,7 +2,7 @@ stages:
   - build
   - sonar
 
-# Job de build Maven
+# Étape 1 : Construction du projet avec Maven
 build-job:
   stage: build
   image: maven:3.9.6-eclipse-temurin-17
@@ -13,7 +13,7 @@ build-job:
       - target
     expire_in: 1 hour
 
-# Job d'analyse SonarQube
+# Étape 2 : Analyse SonarQube
 sonarqube-check:
   stage: sonar
   image:
@@ -27,12 +27,11 @@ sonarqube-check:
     paths:
       - .sonar/cache
   script:
-    - |
-      sonar-scanner \
-        -Dsonar.projectKey=MontassarSlimani87_Api-Gateway_4e75ffc0-bae0-478d-9bbe-90e0a0da430a \
-        -Dsonar.host.url=https://proanarchy-subangulately-yoshiko.ngrok-free.dev \
-        -Dsonar.login=$SONAR_TOKEN \
-        -Dsonar.java.binaries=target/classes
+    - sonar-scanner
+      -Dsonar.projectKey=MontassarSlimani87_Api-Gateway_4e75ffc0-bae0-478d-9bbe-90e0a0da430a
+      -Dsonar.host.url=$SONAR_HOST_URL
+      -Dsonar.login=$SONAR_TOKEN
+      -Dsonar.java.binaries=target/classes
   needs:
     - build-job
   only:
