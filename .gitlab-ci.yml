@@ -2,7 +2,6 @@ stages:
   - build
   - sonar
 
-# Étape 1 : Construction du projet avec Maven
 build-job:
   stage: build
   image: maven:3.9.6-eclipse-temurin-17
@@ -13,7 +12,6 @@ build-job:
       - target
     expire_in: 1 hour
 
-# Étape 2 : Analyse SonarQube
 sonarqube-check:
   stage: sonar
   image:
@@ -22,19 +20,14 @@ sonarqube-check:
   variables:
     SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
     GIT_DEPTH: "0"
-    # Remplace localhost par le nom du service Docker SonarQube ou l'IP du conteneur
-    SONAR_HOST_URL: "http://sonarqube:9000"
+    SONAR_HOST_URL: "http://sonarqube:9000" # ou http://localhost:9000 si le runner est sur la même machine
     SONAR_TOKEN: "sqp_ce60a7c51198222d4231c9144466e33d07b09beb"
   cache:
     key: "${CI_JOB_NAME}"
     paths:
       - .sonar/cache
   script:
-    - sonar-scanner \
-        -Dsonar.projectKey=MontassarSlimani87_Api-Gateway_4e75ffc0-bae0-478d-9bbe-90e0a0da430a \
-        -Dsonar.host.url=$SONAR_HOST_URL \
-        -Dsonar.login=$SONAR_TOKEN \
-        -Dsonar.java.binaries=target/classes
+    - sonar-scanner -Dsonar.projectKey=MontassarSlimani87_Api-Gateway_4e75ffc0-bae0-478d-9bbe-90e0a0da430a -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN -Dsonar.java.binaries=target/classes
   needs:
     - build-job
   only:
