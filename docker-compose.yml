@@ -17,7 +17,7 @@ services:
 
   app:
     build: .
-    container_name: tenderflow_app
+    container_name: TenderFlow_app
     ports:
       - "8081:8081"
     environment:
