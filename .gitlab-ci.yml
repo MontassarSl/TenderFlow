@@ -1,0 +1,63 @@
+stages:
+  - build
+  - test
+  - code_quality
+
+# Image Docker avec Maven 3.9 et Java 17
+image: maven:3.9.6-eclipse-temurin-17
+
+# Services nécessaires : PostgreSQL pour tests
+services:
+  - name: postgres:15
+    alias: postgres
+
+# Variables d'environnement pour Spring Boot et Maven
+variables:
+  POSTGRES_DB: tenderflow_db
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: 1111
+  SPRING_PROFILES_ACTIVE: "ci"
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+# Cache Maven pour accélérer les builds
+cache:
+  paths:
+    - .m2/repository
+
+# =========================
+# 1️⃣ STAGE BUILD
+# =========================
+build:
+  stage: build
+  script:
+    - echo "🚀 Build : Compilation du projet"
+    - mvn clean package -DskipTests
+  artifacts:
+    paths:
+      - target/*.jar
+    expire_in: 1 week
+
+# =========================
+# 2️⃣ STAGE TEST
+# =========================
+test:
+  stage: test
+  script:
+    - echo "🧪 Test : Exécution des tests unitaires"
+    - mvn test
+  dependencies:
+    - build
+
+# =========================
+# 3️⃣ STAGE CODE QUALITY
+# =========================
+code_quality:
+  stage: code_quality
+  script:
+    - echo "🔍 Analyse qualité : Checkstyle"
+    - mvn checkstyle:check
+    # Pour SonarQube (optionnel) :
+    # - mvn verify sonar:sonar -Dsonar.projectKey=TenderFlow -Dsonar.host.url=$SONAR_URL -Dsonar.login=$SONAR_TOKEN
+  allow_failure: true
+  dependencies:
+    - build
