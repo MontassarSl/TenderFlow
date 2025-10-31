@@ -1,6 +1,3 @@
-# =========================
-# Pipeline GitLab CI/CD
-# =========================
 
 stages:
   - build
@@ -8,15 +5,12 @@ stages:
   - code_quality
   - sonar
 
-# Image Docker avec Maven 3.9 et Java 17
 image: maven:3.9.6-eclipse-temurin-17
 
-# Services nécessaires : PostgreSQL pour tests
 services:
   - name: postgres:15
     alias: postgres
 
-# Variables d'environnement pour Spring Boot et Maven
 variables:
   POSTGRES_DB: tenderflow_db
   POSTGRES_USER: postgres
@@ -24,14 +18,12 @@ variables:
   SPRING_PROFILES_ACTIVE: "ci"
   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
 
-# Cache Maven pour accélérer les builds
+
 cache:
   paths:
     - .m2/repository
 
-# =========================
-# 1️⃣ BUILD
-# =========================
+
 build:
   stage: build
   script:
@@ -43,9 +35,6 @@ build:
       - target/*.jar
     expire_in: 1 week
 
-# =========================
-# 2️⃣ TEST
-# =========================
 test:
   stage: test
   script:
@@ -54,9 +43,7 @@ test:
   dependencies:
     - build
 
-# =========================
-# 3️⃣ CODE QUALITY : Checkstyle
-# =========================
+
 checkstyle:
   stage: code_quality
   script:
@@ -66,9 +53,7 @@ checkstyle:
     - build
   allow_failure: true
 
-# =========================
-# 4️⃣ SONARQUBE (optionnel)
-# =========================
+
 sonarqube:
   stage: sonar
   image:
