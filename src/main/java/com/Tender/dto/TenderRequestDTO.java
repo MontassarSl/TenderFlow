@@ -16,9 +16,9 @@ public class TenderRequestDTO {
 	private String Reference;
 	private String title;
 	private String description;
-	private Long statusId;
+	private String statusLabel;
 	private LocalDate publicationDate;
-	private LocalDate deaLineDate;
+	private LocalDate deadlineDate;
 	private String createdBy;
 	
 

@@ -20,7 +20,7 @@ public class TenderResponseDTO {
 	private String description;
 	private String statusLabel;
 	private LocalDate publicationDate;
-	private LocalDate deadLineDate;
+	private LocalDate deadlineDate;
 	private String createdBy;
 	private List<String> documentNames;
 
