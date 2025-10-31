@@ -1,3 +1,4 @@
+
 # =========================
 # Pipeline GitLab CI/CD pour TenderFlow
 # =========================
@@ -8,6 +9,7 @@ stages:
   - code_quality
   - sonar
 
+
 # Variables globales pour Maven et PostgreSQL
 variables:
   POSTGRES_DB: tenderflow_db
@@ -16,7 +18,7 @@ variables:
   SPRING_PROFILES_ACTIVE: "ci"
   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
 
-# Cache Maven pour accélérer les builds
+
 cache:
   paths:
     - .m2/repository
@@ -54,6 +56,7 @@ test:
 # =========================
 # 3️⃣ CODE QUALITY : Checkstyle
 # =========================
+
 checkstyle:
   stage: code_quality
   image: maven:3.9.6-eclipse-temurin-17
@@ -63,6 +66,7 @@ checkstyle:
   dependencies:
     - build
   allow_failure: true
+
 
 # =========================
 # 4️⃣ SONARQUBE (optionnel)
