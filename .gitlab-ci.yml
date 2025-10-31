@@ -1,7 +1,12 @@
+# =========================
+# Pipeline GitLab CI/CD
+# =========================
+
 stages:
   - build
   - test
   - code_quality
+  - sonar
 
 # Image Docker avec Maven 3.9 et Java 17
 image: maven:3.9.6-eclipse-temurin-17
@@ -25,7 +30,7 @@ cache:
     - .m2/repository
 
 # =========================
-# 1️⃣ STAGE BUILD
+# 1️⃣ BUILD
 # =========================
 build:
   stage: build
@@ -34,11 +39,12 @@ build:
     - mvn clean package -DskipTests
   artifacts:
     paths:
+      - target
       - target/*.jar
     expire_in: 1 week
 
 # =========================
-# 2️⃣ STAGE TEST
+# 2️⃣ TEST
 # =========================
 test:
   stage: test
@@ -49,15 +55,34 @@ test:
     - build
 
 # =========================
-# 3️⃣ STAGE CODE QUALITY
+# 3️⃣ CODE QUALITY : Checkstyle
 # =========================
-code_quality:
+checkstyle:
   stage: code_quality
   script:
     - echo "🔍 Analyse qualité : Checkstyle"
     - mvn checkstyle:check
-    # Pour SonarQube (optionnel) :
-    # - mvn verify sonar:sonar -Dsonar.projectKey=TenderFlow -Dsonar.host.url=$SONAR_URL -Dsonar.login=$SONAR_TOKEN
-  allow_failure: true
   dependencies:
     - build
+  allow_failure: true
+
+# =========================
+# 4️⃣ SONARQUBE (optionnel)
+# =========================
+sonarqube:
+  stage: sonar
+  image:
+    name: sonarsource/sonar-scanner-cli:latest
+    entrypoint: [""]
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+    GIT_DEPTH: "0"
+    SONAR_HOST_URL: "http://host.docker.internal:9000" # Adapter selon ton installation
+    SONAR_TOKEN: "sqp_ce60a7c51198222d4231c9144466e33d07b09beb"
+  script:
+    - sonar-scanner -Dsonar.projectKey=TenderFlow -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN -Dsonar.java.binaries=target/classes
+  dependencies:
+    - build
+  allow_failure: true
+  only:
+    - main
