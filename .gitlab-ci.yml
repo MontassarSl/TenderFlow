@@ -1,12 +1,9 @@
-
 stages:
   - build
   - test
   - code_quality
   - sonar
 
-
-# Variables globales pour Maven et PostgreSQL
 variables:
   POSTGRES_DB: tenderflow_db
   POSTGRES_USER: postgres
@@ -14,11 +11,9 @@ variables:
   SPRING_PROFILES_ACTIVE: "ci"
   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
 
-
 cache:
   paths:
     - .m2/repository
-
 
 build:
   stage: build
@@ -35,7 +30,6 @@ build:
       - target/*.jar
     expire_in: 1 week
 
-
 test:
   stage: test
   image: maven:3.9.6-eclipse-temurin-17
@@ -44,8 +38,6 @@ test:
     - mvn test
   dependencies:
     - build
-
-
 
 checkstyle:
   stage: code_quality
