@@ -28,6 +28,8 @@ build:
   script:
     - echo "🚀 Build : Compilation du projet"
     - mvn clean package -DskipTests
+    - echo "📂 Contenu du dossier target :"
+    - ls -la target
   artifacts:
     paths:
       - target/*.jar
@@ -47,8 +49,6 @@ test:
     - for i in {1..10}; do pg_isready -h postgres -p 5432 -U postgres && break || sleep 3; done
     - echo "🧪 Exécution des tests unitaires"
     - mvn test
-  dependencies:
-    - build
 
 # ----------------------
 # Analyse qualité (Checkstyle)
@@ -59,6 +59,4 @@ checkstyle:
   script:
     - echo "🔍 Analyse qualité : Checkstyle"
     - mvn checkstyle:check
-  dependencies:
-    - build
   allow_failure: true
