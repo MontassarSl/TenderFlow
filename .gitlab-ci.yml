@@ -61,4 +61,4 @@ checkstyle:
     - mvn checkstyle:check
   dependencies:
     - build
-  allow_failure: true 
+  allow_failure: true
