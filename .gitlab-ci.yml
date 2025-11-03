@@ -2,21 +2,23 @@ stages:
   - build
   - test
   - code_quality
-  - sonar
 
+# Variables globales
 variables:
   POSTGRES_DB: tenderflow_db
   POSTGRES_USER: postgres
   POSTGRES_PASSWORD: 1111
   SPRING_PROFILES_ACTIVE: "ci"
   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
-  # Adresse du service PostgreSQL dans GitLab CI
   SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/tenderflow_db"
 
 cache:
   paths:
     - .m2/repository
 
+# ----------------------
+# Build
+# ----------------------
 build:
   stage: build
   image: maven:3.9.6-eclipse-temurin-17
@@ -31,6 +33,9 @@ build:
       - target/*.jar
     expire_in: 1 week
 
+# ----------------------
+# Tests unitaires
+# ----------------------
 test:
   stage: test
   image: maven:3.9.6-eclipse-temurin-17
@@ -38,11 +43,16 @@ test:
     - name: postgres:17
       alias: postgres
   script:
-    - echo "🧪 Test : Exécution des tests unitaires"
+    - echo "⏳ Attente du démarrage de PostgreSQL..."
+    - for i in {1..10}; do pg_isready -h postgres -p 5432 -U postgres && break || sleep 3; done
+    - echo "🧪 Exécution des tests unitaires"
     - mvn test
   dependencies:
     - build
 
+# ----------------------
+# Analyse qualité (Checkstyle)
+# ----------------------
 checkstyle:
   stage: code_quality
   image: maven:3.9.6-eclipse-temurin-17
