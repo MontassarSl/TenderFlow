@@ -11,42 +11,25 @@ build:
   stage: build
   image: maven:3.9.6-eclipse-temurin-17
   script:
-    - echo "🚀 Construction de l'application..."
     - mvn clean package -DskipTests -B
-    - echo "✅ Build réussi"
   artifacts:
     paths:
       - target/*.jar
-    expire_in: 1 hour
 
 test:
   stage: test
   image: maven:3.9.6-eclipse-temurin-17
   script:
-    - echo "🧪 Exécution des tests..."
     - mvn test -B
-    - echo "📊 Génération rapport de couverture..."
-    - mvn jacoco:report -B
-    - echo "✅ Tests passés avec succès"
-  artifacts:
-    paths:
-      - target/site/jacoco/
-    reports:
-      junit:
-        - target/surefire-reports/TEST-*.xml
   dependencies:
     - build
 
 deploy:
   stage: deploy
-  image: alpine:latest
+  image: maven:3.9.6-eclipse-temurin-17
   script:
-    - echo "🚀 Déploiement..."
-    - echo "📦 JAR: target/TenderFlow-0.0.1-SNAPSHOT.jar"
-    - echo "🔗 Commit: $CI_COMMIT_SHORT_SHA"
-    - echo "✅ Prêt pour le déploiement"
-  environment:
-    name: production
+    - echo "Deployment ready for commit: $CI_COMMIT_SHORT_SHA"
+    - ls -la target/*.jar
   only:
     - main
   dependencies:
