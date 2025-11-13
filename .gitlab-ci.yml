@@ -1,11 +1,6 @@
 stages:
   - build
   - test
-  - deploy
-
-cache:
-  paths:
-    - .m2/repository/
 
 build:
   stage: build
@@ -15,22 +10,13 @@ build:
   artifacts:
     paths:
       - target/*.jar
+  only:
+    - main
 
 test:
   stage: test
   image: maven:3.9.6-eclipse-temurin-17
   script:
     - mvn test -B
-  dependencies:
-    - build
-
-deploy:
-  stage: deploy
-  image: maven:3.9.6-eclipse-temurin-17
-  script:
-    - echo "Deployment ready for commit: $CI_COMMIT_SHORT_SHA"
-    - ls -la target/*.jar
   only:
     - main
-  dependencies:
-    - build
