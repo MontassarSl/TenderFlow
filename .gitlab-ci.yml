@@ -5,18 +5,38 @@ stages:
 build:
   stage: build
   image: maven:3.9.6-eclipse-temurin-17
+  before_script:
+    - echo "=== ENVIRONNEMENT ==="
+    - echo "Branch: $CI_COMMIT_BRANCH"
+    - echo "Commit: $CI_COMMIT_SHA"
+    - echo "User: $GITLAB_USER_LOGIN"
+    - java -version
+    - mvn --version
+    - pwd
+    - ls -la
   script:
-    - mvn clean package -DskipTests -B
+    - echo "=== DÉBUT DU BUILD ==="
+    - mvn clean compile -B
+    - echo "=== COMPILATION RÉUSSIE ==="
+    - mvn package -DskipTests -B
+    - echo "=== PACKAGING RÉUSSI ==="
+    - ls -la target/
+  after_script:
+    - echo "=== BUILD TERMINÉ ==="
   artifacts:
     paths:
       - target/*.jar
-  only:
-    - main
+    when: on_success
 
 test:
   stage: test
   image: maven:3.9.6-eclipse-temurin-17
+  before_script:
+    - echo "=== DÉBUT DES TESTS ==="
+    - ls -la target/ || echo "Aucun dossier target"
   script:
     - mvn test -B
-  only:
-    - main
+    - echo "=== TESTS TERMINÉS ==="
+  dependencies:
+    - build
+  when: on_success
