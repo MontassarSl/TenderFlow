@@ -8,7 +8,8 @@ build:
     - echo "🚀 Build : Compilation du projet"
     - mvn clean package -DskipTests -B -V
     - echo "📂 Contenu du dossier target :"
-    - ls -la target
+    - ls -la target/
   artifacts:
     paths:
       - target/*.jar
+    expire_in: 1 hour
