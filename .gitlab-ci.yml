@@ -5,11 +5,7 @@ build:
   stage: build
   image: maven:3.9.6-eclipse-temurin-17
   script:
-    - echo "🚀 Build : Compilation du projet"
-    - mvn clean package -DskipTests -B -V
-    - echo "📂 Contenu du dossier target :"
-    - ls -la target/
+    - mvn clean package -DskipTests -B
   artifacts:
     paths:
       - target/*.jar
-    expire_in: 1 hour
