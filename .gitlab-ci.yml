@@ -11,5 +11,19 @@ build:
 test:
   stage: test
   image: maven:3.9.6-eclipse-temurin-17
+  services:
+    - name: postgres:15
+      alias: postgres
+  variables:
+    POSTGRES_DB: tenderflow_db
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: 1111
+    SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tenderflow_db
+    SPRING_DATASOURCE_USERNAME: postgres
+    SPRING_DATASOURCE_PASSWORD: 1111
+    SPRING_JPA_HIBERNATE_DDL_AUTO: update
   script:
+    - echo "En attente que PostgreSQL soit prêt..."
+    - timeout 30s bash -c 'until pg_isready -h postgres -p 5432; do sleep 1; done'
+    - echo "PostgreSQL est prêt, lancement des tests..."
     - mvn test -B
