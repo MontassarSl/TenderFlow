@@ -2,9 +2,6 @@ package com.Tender.service.impl;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.stream.Collectors;
-
-import javax.management.RuntimeErrorException;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.rest.webmvc.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.Tender.Exception.TenderDocumentServiceException;
 import com.Tender.dto.StatusDocumentCountDTO;
 import com.Tender.dto.TenderRequestDTO;
 import com.Tender.dto.TenderResponseDTO;
@@ -21,7 +19,6 @@ import com.Tender.entity.TenderStatus;
 import com.Tender.repository.TenderRepository;
 import com.Tender.repository.TenderStatusRepository;
 import com.Tender.service.TenderService;
-import com.Tender.Exception.TenderDocumentServiceException;
 
 import lombok.RequiredArgsConstructor;
 
