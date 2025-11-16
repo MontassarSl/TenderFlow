@@ -37,60 +37,23 @@ public class TenderServiceImpl implements TenderService{
 	@Autowired
 	TenderStatusRepository tenderStatusRepository;
 	
-	
-
-//	@Override
-//	public TenderResponseDTO createTender(TenderRequestDTO requestDTO) {
-//		
-//		try {
-//			logger.info("Creating a new Tender with Reference: {}" , requestDTO.getReference());
-//			
-//			if(requestDTO.getStatusId() == null) {
-//				throw new IllegalArgumentException("Status ID must not be null");
-//			}
-//			TenderStatus status = tenderStatusRepository.findById(requestDTO.getStatusId())
-//					.orElseThrow(() -> new ResourceNotFoundException("Tender status not found with ID: " + requestDTO.getStatusId()));
-//			
-//			Tender tender = Tender.builder()
-//					.reference(requestDTO.getReference())
-//					.title(requestDTO.getTitle())
-//					.description(requestDTO.getDescription())
-//					.publicationDate(requestDTO.getPublicationDate())
-//					.deadlineDate(requestDTO.getDeadlineDate())
-//					.createdBy(requestDTO.getCreatedBy())
-//					.status(status)
-//					.build();
-//			Tender saved = tenderRepository.save(tender);
-//			
-//			logger.info("Tender created successfully with ID: {} ", saved.getId());
-//			return mapToResponse(saved);
-//		} catch (Exception e) {
-//			logger.error("Error creating tender" , e);
-//			throw new TenderDocumentServiceException("Unable to create tender. please try again ", e);
-//		}
-//	}
-	
 	@Override
 	public TenderResponseDTO createTender(TenderRequestDTO requestDTO) {
 	    try {
 	        logger.info("Creating a new Tender with Reference: {}", requestDTO.getReference());
 
-	        // 🔍 Validation de base
 	        if (requestDTO == null) {
 	            throw new IllegalArgumentException("Request body cannot be null");
 	        }
 
-	        // ✅ Vérifie le statusLabel (et plus statusId)
 	        if (requestDTO.getStatusLabel() == null || requestDTO.getStatusLabel().trim().isEmpty()) {
 	            throw new IllegalArgumentException("Status label must not be null or empty");
 	        }
 
-	        // 🔍 Recherche du statut par son label
 	        TenderStatus status = tenderStatusRepository.findByName(requestDTO.getStatusLabel())
 	                .orElseThrow(() -> new ResourceNotFoundException(
 	                        "Tender status not found with label: " + requestDTO.getStatusLabel()));
 
-	        // 🏗️ Construction de l’entité Tender
 	        Tender tender = Tender.builder()
 	                .reference(requestDTO.getReference())
 	                .title(requestDTO.getTitle())
@@ -101,12 +64,10 @@ public class TenderServiceImpl implements TenderService{
 	                .status(status)
 	                .build();
 
-	        // 💾 Enregistrement
 	        Tender saved = tenderRepository.save(tender);
 
 	        logger.info("Tender created successfully with ID: {}", saved.getId());
 
-	        // 🔁 Retourne la réponse formatée
 	        return mapToResponse(saved);
 
 	    } catch (Exception e) {
@@ -180,9 +141,6 @@ public class TenderServiceImpl implements TenderService{
 			}
 			Tender tender = tenderRepository.findById(id)
 					.orElseThrow(() -> new ResourceNotFoundException("Tender not found with id" + id));
-			
-//			TenderStatus status = tenderStatusRepository.findById(requestDTO.getStatusId())
-//					.orElseThrow(() -> new ResourceNotFoundException("Tender status not found with ID: "+ requestDTO.getStatusId()));
 			
 			TenderStatus status = tenderStatusRepository.findByName(requestDTO.getStatusLabel())
 	                .orElseThrow(() -> new ResourceNotFoundException(
@@ -321,9 +279,5 @@ public class TenderServiceImpl implements TenderService{
 	public List<StatusDocumentCountDTO> countDocumentByStatus() {
 		return tenderRepository.countDucumentByStatus();
 	}
-
-
-	
-	
 
 }

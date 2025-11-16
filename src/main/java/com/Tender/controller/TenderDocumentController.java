@@ -35,9 +35,6 @@ public class TenderDocumentController {
 	private TenderDocumentService tenderDocumentService;
 	private static final Logger logger = LoggerFactory.getLogger(TenderDocumentController.class);
 	
-	private static final String ERROR_RETRIEVING_TENDERS_DOCUMENTS = "Error retrieving documents ";
-    
-	
 	@PostMapping
     public ResponseEntity<ApiResponse<TenderDocumentResponseDTO>> createTenderDocument(
             @RequestBody TenderDocumentRequestDTO requestDTO) {
