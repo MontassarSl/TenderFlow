@@ -1,5 +1,5 @@
 # Étape 1 : Utiliser OpenJDK 17 comme base
-FROM openjdk:17-jdk-slim
+FROM eclipse-temurin:17
 
 # Étape 2 : Ajouter le fichier JAR au conteneur
 COPY target/TenderFlow-0.0.1-SNAPSHOT.jar app.jar
