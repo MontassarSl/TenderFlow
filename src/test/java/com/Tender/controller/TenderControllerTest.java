@@ -65,9 +65,60 @@ public class TenderControllerTest {
 		assertEquals(2, response.getBody().getPayload().size());
 		assertEquals("Fourniture de matériel informatique", response.getBody().getPayload().get(0).getTitle());
 		
-		
-		
-		
 	}
+	
+	@Test
+	void testGetAllTenders_emptyList() {
+		
+		//service retourne une liste vide
+		when(tenderService.getAllTenders()).thenReturn(List.of());
+		
+		ResponseEntity<ApiResponse<List<TenderResponseDTO>>> response = tenderController.getAllTenders();
+		
+		assertEquals(200, response.getStatusCodeValue());
+		assertEquals(0, response.getBody().getPayload().size());
+		assertEquals("list of all tenders", response.getBody().getMessage());
+	}
+	
+	
+	@Test
+	void testGetTenderById_success() {
+	    // given
+	    Long id = 1L;
+
+	    TenderResponseDTO mockTender = new TenderResponseDTO();
+	    mockTender.setId(id);
+	    mockTender.setTitle("Achat matériel informatique");
+
+	    when(tenderService.getById(id)).thenReturn(mockTender);
+
+	    // when
+	    ResponseEntity<ApiResponse<TenderResponseDTO>> response = tenderController.getTenderByID(id);
+
+	    // then
+	    assertEquals(200, response.getStatusCodeValue());
+	    assertEquals("Tender", response.getBody().getMessage());
+	    assertEquals(id, response.getBody().getPayload().getId());
+	    assertEquals("Achat matériel informatique", response.getBody().getPayload().getTitle());
+	}
+	
+	
+	@Test
+	void testGetTenderById_exception() {
+	    // given
+	    Long id = 99L;
+
+	    when(tenderService.getById(id)).thenThrow(new RuntimeException("Not found"));
+
+	    // when
+	    ResponseEntity<ApiResponse<TenderResponseDTO>> response = tenderController.getTenderByID(id);
+
+	    // then
+	    assertEquals(500, response.getStatusCodeValue());
+	    assertEquals("Tender not found with ID " + id, response.getBody().getMessage());
+	    assertEquals(null, response.getBody().getPayload());
+	}
+	
+	
 
 }
