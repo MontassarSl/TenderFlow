@@ -1,20 +1,22 @@
-
 pipeline {
     agent any
+
     stages {
-        stage('build') {
+        stage('Build') {
             steps {
-                echo 'Building the app'
+                bat 'mvn clean compile'
             }
         }
-        stage('test') {
+
+        stage('Test') {
             steps {
-                echo 'Running the tests'
+                bat 'mvn test'
             }
         }
-        stage('deploy') {
+
+        stage('Package') {
             steps {
-                echo 'Deploying the app'
+                bat 'mvn package -DskipTests'
             }
         }
     }
