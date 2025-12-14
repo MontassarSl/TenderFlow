@@ -51,15 +51,15 @@ public class TenderServiceImpl implements TenderService{
 	                .orElseThrow(() -> new ResourceNotFoundException(
 	                        "Tender status not found with label: " + requestDTO.getStatusLabel()));
 
-//	        Tender tender = Tender.builder()
-//	                .reference(requestDTO.getReference())
-//	                .title(requestDTO.getTitle())
-//	                .description(requestDTO.getDescription())
-//	                .publicationDate(requestDTO.getPublicationDate())
-//	                .deadlineDate(requestDTO.getDeadlineDate()) // ⚠️ Attention à l’orthographe de la propriété dans ton DTO
-//	                .createdBy(requestDTO.getCreatedBy())
-//	                .status(status)
-//	                .build();
+	        Tender tender = Tender.builder()
+	                .reference(requestDTO.getReference())
+	                .title(requestDTO.getTitle())
+	                .description(requestDTO.getDescription())
+	                .publicationDate(requestDTO.getPublicationDate())
+	                .deadlineDate(requestDTO.getDeadlineDate()) // ⚠️ Attention à l’orthographe de la propriété dans ton DTO
+	                .createdBy(requestDTO.getCreatedBy())
+	                .status(status)
+	                .build();
 
 	        Tender saved = tenderRepository.save(tender);
 
