@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,6 +31,7 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/tenders")
+@CrossOrigin(origins = "http://localhost:4200")
 @RequiredArgsConstructor
 public class TenderController {
 
@@ -43,7 +45,7 @@ public class TenderController {
     private static final String STATUS_OK = "OK";
 	
 	
-	@PostMapping
+	@PostMapping("/tenders")
 	public ResponseEntity<ApiResponse<TenderResponseDTO>> createTender(@RequestBody TenderRequestDTO requestDTO){
 		try {
 			if (requestDTO == null) {
@@ -72,7 +74,7 @@ public class TenderController {
 		}
 	}
 	
-	@GetMapping
+	@GetMapping("/tenders")
 	public ResponseEntity<ApiResponse<List<TenderResponseDTO>>> getAllTenders(){
 		try {
 			List<TenderResponseDTO> tenders = tenderService.getAllTenders();
