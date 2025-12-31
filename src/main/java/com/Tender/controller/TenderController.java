@@ -45,7 +45,7 @@ public class TenderController {
     private static final String STATUS_OK = "OK";
 	
 	
-	@PostMapping("/tenders")
+	@PostMapping("/tender")
 	public ResponseEntity<ApiResponse<TenderResponseDTO>> createTender(@RequestBody TenderRequestDTO requestDTO){
 		try {
 			if (requestDTO == null) {
