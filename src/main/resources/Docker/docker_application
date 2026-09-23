@@ -8,6 +8,17 @@
 	C:\ProjectPersonel\TenderFlow (main -> origin)
 	λ docker run --name tenderflow-postgres --network tenderflow-net -e POSTGRES_DB=tenderflow_db -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=1111 -p 5432:5432 postgres:17
 	
+	Or
+	docker run -d \
+	  --name tenderflow-postgres \
+	  --network tenderflow-net \
+	  -e POSTGRES_DB=tenderflow_db \
+	  -e POSTGRES_USER=postgres \
+	  -e POSTGRES_PASSWORD=1111 \
+	  -p 5432:5432 \
+	  -v tenderflow_pgdata:/var/lib/postgresql/data \
+	  postgres:17 
+	  
 	i will find this reponse =
 	
 	Unable to find image 'postgres:17' locally
