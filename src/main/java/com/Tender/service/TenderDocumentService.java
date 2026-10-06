@@ -13,9 +13,4 @@ public interface TenderDocumentService {
 	TenderDocumentResponseDTO updateDocument(Long id, TenderDocumentRequestDTO requestDTO);
 	void deleteDocument(Long id);
 
-	/******
-	 * 
-	 * ici est un test de commentaire pour tester sur git
-	 */
-
 }
