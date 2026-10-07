@@ -12,7 +12,5 @@ public interface TenderDocumentService {
 	TenderDocumentResponseDTO getDocumentById(Long id);
 	TenderDocumentResponseDTO updateDocument(Long id, TenderDocumentRequestDTO requestDTO);
 	void deleteDocument(Long id);
-	
-	/***first comment**** */
 
 }
