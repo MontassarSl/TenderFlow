@@ -13,4 +13,7 @@ public interface TenderDocumentService {
 	TenderDocumentResponseDTO updateDocument(Long id, TenderDocumentRequestDTO requestDTO);
 	void deleteDocument(Long id);
 
+
+	// TRAINING: feature 1
+
 }
