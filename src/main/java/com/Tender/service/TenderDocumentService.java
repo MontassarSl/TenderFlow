@@ -14,6 +14,8 @@ public interface TenderDocumentService {
 	void deleteDocument(Long id);
 
 
-	// TRAINING: feature 1
+ 	// TRAINING: feature 1
+
+	// TRAINING: feature 2
 
 }
