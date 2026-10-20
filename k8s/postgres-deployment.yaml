@@ -6,6 +6,8 @@ metadata:
     app: tenderflow-postgres
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: tenderflow-postgres
@@ -21,11 +23,20 @@ spec:
             - containerPort: 5432
           env:
             - name: POSTGRES_DB
-              value: tenderflow_db
+              valueFrom:
+                configMapKeyRef:
+                  name: tenderflow-config
+                  key: POSTGRES_DB
             - name: POSTGRES_USER
-              value: postgres
+              valueFrom:
+                secretKeyRef:
+                  name: tenderflow-db-secret
+                  key: POSTGRES_USER
             - name: POSTGRES_PASSWORD
-              value: "1111"
+              valueFrom:
+                secretKeyRef:
+                  name: tenderflow-db-secret
+                  key: POSTGRES_PASSWORD
           volumeMounts:
             - mountPath: /var/lib/postgresql/data
               name: postgres-storage
